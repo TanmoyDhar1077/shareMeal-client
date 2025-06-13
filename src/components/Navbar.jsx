@@ -46,13 +46,33 @@ const Navbar = () => {
 
   const navLinks = (
     <>
-      <li><NavLink to="/" style={{ color: "#faa82d" }}>Home</NavLink></li>
-      <li><NavLink to="/available-foods" style={{ color: "#faa82d" }}>Available Foods</NavLink></li>
+      <li>
+        <NavLink to="/" style={{ color: "#faa82d" }}>
+          Home
+        </NavLink>
+      </li>
+      <li>
+        <NavLink to="/available-foods" style={{ color: "#faa82d" }}>
+          Available Foods
+        </NavLink>
+      </li>
       {user && (
         <>
-          <li><NavLink to="/add-food" style={{ color: "#faa82d" }}>Add Food</NavLink></li>
-          <li><NavLink to="/my-foods" style={{ color: "#faa82d" }}>Manage My Foods</NavLink></li>
-          <li><NavLink to="/food-requests" style={{ color: "#faa82d" }}>My Food Request</NavLink></li>
+          <li>
+            <NavLink to="/add-food" style={{ color: "#faa82d" }}>
+              Add Food
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/my-foods" style={{ color: "#faa82d" }}>
+              Manage My Foods
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/food-requests" style={{ color: "#faa82d" }}>
+              My Food Request
+            </NavLink>
+          </li>
         </>
       )}
     </>
@@ -81,32 +101,45 @@ const Navbar = () => {
                 />
               </svg>
             </button>
-            <ul tabIndex={0} className="menu menu-sm dropdown-content mt-3 z-[100] p-2 shadow bg-base-100 rounded-box w-52">
+            <ul
+              tabIndex={0}
+              className="menu menu-sm dropdown-content mt-3 z-[100] p-2 shadow bg-base-100 rounded-box w-52"
+            >
               {navLinks}
             </ul>
           </div>
 
           <Link to="/" className="flex items-center gap-2">
             <img src="/logo.png" alt="Logo" className="w-10 h-10" />
-            <span className="text-2xl font-bold text-[#faa82d] font-chango hidden sm:inline">ShareMeal</span>
+            <span className="text-2xl font-bold text-[#faa82d] font-chango hidden sm:inline">
+              ShareMeal
+            </span>
           </Link>
         </div>
 
         {/* Desktop Menu */}
         <div className="hidden lg:flex items-center">
-          <ul className="menu menu-horizontal gap-6 text-lg">
-            {navLinks}
-          </ul>
+          <ul className="menu menu-horizontal gap-6 text-lg">{navLinks}</ul>
         </div>
 
         {/* Auth Controls */}
         <div className="flex items-center gap-3">
           {user ? (
             <>
-              <div className="tooltip tooltip-bottom tooltip-warning" data-tip={`${user.displayName || "User"}\n${user.email || "Email"}`}>
+              <div
+                className="tooltip tooltip-bottom tooltip-warning"
+                data-tip={`${user.displayName || "User"}\n${
+                  user.email || "Email"
+                }`}
+              >
                 <div className="avatar">
                   <div className="w-10 rounded-full ring-2 ring-offset-2 ring-[#faa82d] ring-offset-base-100">
-                    <img src={user.photoURL || "https://i.ibb.co/wZpKwzWm/profile.jpg"} alt="User" />
+                    <img
+                      src={
+                        user.photoURL || "https://i.ibb.co/wZpKwzWm/profile.jpg"
+                      }
+                      alt="User"
+                    />
                   </div>
                 </div>
               </div>
@@ -140,4 +173,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
