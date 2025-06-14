@@ -27,7 +27,7 @@ const Home = () => {
     if (!user) {
       navigate("/login");
     } else {
-      navigate(`/food/${id}`);
+      navigate(`/food-details/${id}`);
     }
   };
 

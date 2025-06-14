@@ -22,15 +22,7 @@ const Login = () => {
 
   return (
     <div>
-      Login
-      <div>
-        <button
-          onClick={handleGoogleSignIn}
-          className="w-full flex items-center justify-center gap-2 bg-white border border-red-300 shadow-sm py-2 rounded-md text-red-500 hover:bg-red-500 hover:text-white mb-6 cursor-pointer transition duration-200"
-        >
-          <FaGoogle /> Log in with Google
-        </button>
-      </div>
+      
     </div>
   );
 };
