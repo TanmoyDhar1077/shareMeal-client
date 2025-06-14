@@ -83,7 +83,7 @@ const Navbar = () => {
       <div className="navbar bg-base-100 flex flex-wrap justify-between items-center py-3">
         {/* Logo & Mobile Menu */}
         <div className="flex items-center gap-3">
-          <div className="dropdown lg:hidden">
+          <div className="dropdown xl:hidden">
             <button tabIndex={0} className="btn btn-ghost">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -118,8 +118,8 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center">
-          <ul className="menu menu-horizontal gap-6 text-lg">{navLinks}</ul>
+        <div className="hidden xl:flex items-center">
+          <ul className="flex gap-4 text-lg">{navLinks}</ul>
         </div>
 
         {/* Auth Controls */}
