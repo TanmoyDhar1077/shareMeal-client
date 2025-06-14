@@ -7,6 +7,7 @@ import {
   signInWithPopup,
   onAuthStateChanged,
   signOut,
+  updateProfile,
   GoogleAuthProvider,
 } from "firebase/auth";
 
@@ -39,6 +40,15 @@ const AuthProvider = ({ children }) => {
     return signOut(auth);
   };
 
+  // Update user profile
+  const updatedProfile = 
+    (name, photoURL) => {
+      return updateProfile(auth.currentUser, {
+        displayName: name,
+        photoURL: photoURL,
+      });
+    };
+
   // Listen for auth state changes
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -56,6 +66,7 @@ const AuthProvider = ({ children }) => {
     signIn,
     login,
     googleSignIn,
+    updatedProfile,
     logout,
   };
 

@@ -96,7 +96,7 @@ const Login = () => {
             <FaGoogle className="text-xl" />
             Sign in with Google
           </button>
-
+          {/* Divider */}
           <div className="divider my-4">OR</div>
 
           <form onSubmit={handleLogin} className="w-full max-w-sm space-y-4">
