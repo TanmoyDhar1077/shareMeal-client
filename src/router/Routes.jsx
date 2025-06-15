@@ -9,11 +9,13 @@ import AddFood from "../pages/AddFood";
 import ManageMyFoods from "../pages/ManageMyFoods";
 import MyFoodRequest from "../pages/MyFoodRequest";
 import FoodDetails from "../pages/FoodDetails";
+import ErrorPage from "../pages/ErrorPage";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: MainLayout,
+    errorElement: <ErrorPage />,
     children: [
       { index: true, Component: Home },
       { path: "/available-foods", Component: AvailableFoods },
@@ -54,10 +56,16 @@ const router = createBrowserRouter([
   {
     path: "/login",
     Component: Login,
+    errorElement: <ErrorPage />,
   },
   {
     path: "/register",
     Component: Register,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "*", 
+    element: <ErrorPage />,
   },
 ]);
 
