@@ -6,13 +6,13 @@ const ErrorPage = () => {
   const error = useRouteError();
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-orange-50 px-4 py-10">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-yellow-50 to-orange-100 px-4 py-10">
       <h1 className="text-4xl md:text-5xl font-bold text-[#faa82d] mb-4 text-center">
         Oops!
       </h1>
 
       <div className="w-full max-w-lg mx-auto">
-        <Lottie animationData={errorAnimation} loop className="w-full h-auto" />
+        <Lottie animationData={errorAnimation} loop={true} className="w-full h-auto" />
       </div>
 
       <p className="text-lg md:text-xl mt-6 text-center text-gray-700">

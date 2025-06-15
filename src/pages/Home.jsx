@@ -1,35 +1,25 @@
-import React, { useContext } from "react";
 import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
-import AuthContext from "../contexts/AuthContext";
 import useTitle from "../hooks/useTitle";
 import { section } from "motion/react-client";
 import works from "../assets/works.svg";
 import banner from "../assets/banner.jpg";
 import FoodCard from "../components/FoodCard";
-
-// Dummy food data (replace with API call in real app)
-const featuredFoods = [
-  { id: 1, name: "Veggie Salad", img: "/images/salad.jpg", available: 25 },
-  { id: 2, name: "Chicken Wrap", img: "/images/wrap.jpg", available: 30 },
-  { id: 3, name: "Fruit Platter", img: "/images/fruits.jpg", available: 20 },
-  { id: 4, name: "Pasta Bowl", img: "/images/pasta.jpg", available: 18 },
-  { id: 5, name: "Sushi Combo", img: "/images/sushi.jpg", available: 15 },
-  { id: 6, name: "BBQ Platter", img: "/images/bbq.jpg", available: 40 },
-];
+import { useEffect, useState } from "react";
 
 const Home = () => {
   useTitle("Home");
-  const { user } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const handleViewDetails = (id) => {
-    if (!user) {
-      navigate("/login");
-    } else {
-      navigate(`/food-details/${id}`);
-    }
-  };
+  // Fetch data from the server
+  const [foods, setFoods] = useState([]);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL}/foods`)
+      .then((res) => res.json())
+      .then((data) => setFoods(data))
+      .catch((err) => console.error("Failed to load foods:", err));
+  }, []);
 
   return (
     <section className="max-w-7xl mt-8 flex flex-col gap-16">
@@ -65,10 +55,7 @@ const Home = () => {
       {/* Featured Foods */}
       <section>
         <h2 className="text-3xl font-bold text-center mb-8">Featured Foods</h2>
-        <FoodCard
-          featuredFoods={featuredFoods}
-          handleViewDetails={handleViewDetails}
-        ></FoodCard>
+        <FoodCard foods={foods}></FoodCard>
         <div className="text-center mt-8">
           <button
             className="btn bg-[#faa82d] text-white px-8 py-3 rounded hover:bg-[#e69522] text-lg"

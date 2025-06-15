@@ -75,7 +75,7 @@ const Login = () => {
         <div className="lg:w-1/2 flex justify-center items-center bg-[#fef5e7] p-6">
           <Lottie
             animationData={loginAnimation}
-            loop
+            loop={true}
             className="w-full h-full"
           />
         </div>

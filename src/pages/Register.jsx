@@ -85,7 +85,6 @@ const Register = () => {
         timer: 2000,
       });
       navigate("/", { replace: true });
-
     } catch (error) {
       setError(error.message);
       Swal.fire({
@@ -106,7 +105,7 @@ const Register = () => {
         <div className="lg:w-1/2 flex justify-center items-center bg-[#fef5e7] p-6">
           <Lottie
             animationData={registerAnimation}
-            loop
+            loop={true}
             className="w-full h-full"
           />
         </div>
