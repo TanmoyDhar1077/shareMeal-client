@@ -7,7 +7,7 @@ const MainLayout = () => {
   return (
     <>
       <Navbar></Navbar>
-      <main className="min-h-screen w-11/12 mx-auto max-w-7xl">
+      <main className="min-h-screen[calc(100vh-64px)] w-11/12 mx-auto max-w-7xl">
         <Outlet></Outlet>
       </main>
       <Footer></Footer>

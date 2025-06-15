@@ -41,7 +41,7 @@ const AuthProvider = ({ children }) => {
   };
 
   // Update user profile
-  const updatedProfile = 
+  const updatedProfile =
     (name, photoURL) => {
       return updateProfile(auth.currentUser, {
         displayName: name,

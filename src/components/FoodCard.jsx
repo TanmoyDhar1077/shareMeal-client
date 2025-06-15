@@ -26,13 +26,13 @@ const FoodCard = ({ foods }) => {
           transition={{ delay: idx * 0.2 }}
         >
           <img
-            src={food?.foodImage}
-            alt={food?.foodName}
+            src={food?.img}
+            alt={food?.name}
             className="h-48 w-full object-cover rounded-lg mb-4"
           />
-          <h3 className="text-xl font-semibold mb-2">{food?.foodName}</h3>
+          <h3 className="text-xl font-semibold mb-2">{food?.name}</h3>
           <p className="text-gray-600 mb-4">
-            Available Quantity: <strong>{food.foodQuantity}</strong>
+            Available Quantity: <strong>{food.available}</strong>
           </p>
           <button
             className="mt-auto btn bg-[#faa82d] text-white hover:bg-[#e69522] rounded"
@@ -47,4 +47,3 @@ const FoodCard = ({ foods }) => {
 };
 
 export default FoodCard;
-
