@@ -5,21 +5,25 @@ import { section } from "motion/react-client";
 import works from "../assets/works.svg";
 import banner from "../assets/banner.jpg";
 import FoodCard from "../components/FoodCard";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import axiosSecure from "../hooks/axiosSecure";
+import AuthContext from "../contexts/AuthContext";
 
 const Home = () => {
   useTitle("Home");
   const navigate = useNavigate();
+  const { authReady } = useContext(AuthContext);
 
   // Fetch data from the server
   const [foods, setFoods] = useState([]);
 
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/foods`)
-      .then((res) => res.json())
-      .then((data) => setFoods(data))
-      .catch((err) => console.error("Failed to load foods:", err));
-  }, []);
+    if (!authReady) return;
+    axiosSecure
+      .get("/foods")
+      .then((res) => setFoods(res.data))
+      .catch((err) => console.error("Error fetching foods:", err));
+  }, [authReady]);
 
   return (
     <section className="max-w-7xl mt-8 flex flex-col gap-16">
@@ -55,7 +59,7 @@ const Home = () => {
       {/* Featured Foods */}
       <section>
         <h2 className="text-3xl font-bold text-center mb-8">Featured Foods</h2>
-        <FoodCard foods={foods}></FoodCard>
+        <FoodCard foods={foods.slice(0, 6)}></FoodCard>
         <div className="text-center mt-8">
           <button
             className="btn bg-[#faa82d] text-white px-8 py-3 rounded hover:bg-[#e69522] text-lg"
