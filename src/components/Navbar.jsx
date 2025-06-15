@@ -80,7 +80,7 @@ const Navbar = () => {
 
   return (
     <header className="w-11/12 mx-auto max-w-7xl">
-      <div className="navbar bg-base-100 flex flex-wrap justify-between items-center py-3">
+      <div className="navbar flex flex-wrap justify-between items-center py-3">
         {/* Logo & Mobile Menu */}
         <div className="flex items-center gap-3">
           <div className="dropdown xl:hidden">

@@ -1,15 +1,15 @@
 import React, { useContext } from "react";
-import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import axios from "axios";
 import useTitle from "../hooks/useTitle";
 import AuthContext from "../contexts/AuthContext";
+import Spinner from "../components/Spinner";
 
 const AddFood = () => {
   useTitle("Add Food");
   const { user } = useContext(AuthContext);
-  console.log(user.accessToken);
-  const navigate = useNavigate();
+
+  if (!user) return <Spinner />;
 
   const handleAddFood = async (e) => {
     e.preventDefault();
@@ -43,7 +43,6 @@ const AddFood = () => {
           showConfirmButton: false,
         });
         form.reset();
-        // navigate("/available-foods");
       }
     } catch (err) {
       console.error("Add food error:", err);
@@ -56,7 +55,7 @@ const AddFood = () => {
   };
 
   return (
-    <section className="w-11/12 lg:w-9/12 mx-auto">
+    <section className="w-11/12 lg:w-9/12 mx-auto ">
       <div className="bg-white shadow-md rounded-xl p-8 my-10 border border-gray-200">
         <h2 className="text-3xl font-bold text-center mb-8 text-[#faa82d]">
           Add New Food
