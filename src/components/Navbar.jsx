@@ -154,7 +154,7 @@ const Navbar = () => {
             <div className="flex gap-2">
               <Link
                 to="/login"
-                className="btn bg-[#faa82d] text-white hover:bg-white border-[#faa82d] hover:text-[#faa82d] border-2"
+                className="btn bg-[#faa82d] text-white hover:bg-[#faf1e6] border-[#faa82d] hover:text-[#faa82d] border-2"
               >
                 Login
               </Link>
