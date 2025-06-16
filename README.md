@@ -119,14 +119,17 @@ sharemeal-client/
 └── eslint.config.js
 
 ```
+---
 
 ## 🙋‍♂️ Author
 
-**👨‍💻 Tanmoy Dhar Ripon**
-**Frontend & Full Stack Developer**
-**📧 Email: tanmoydhar1077@gmail.com**
-**🌐 Portfolio: [Tanmoy Dhar Riopn](https://tanmoy-dhar-ripon.netlify.app)**
-**🔗 GitHub: [@TanmoyDhar1077](https://github.com/TanmoyDhar1077)**
+- **👨‍💻 Tanmoy Dhar Ripon**
+- **Frontend & Full Stack Developer**
+- **📧 Email: tanmoydhar1077@gmail.com**
+- **🌐 Portfolio: [Tanmoy Dhar Riopn](https://tanmoy-dhar-ripon.netlify.app)**
+- **🔗 GitHub: [@TanmoyDhar1077](https://github.com/TanmoyDhar1077)**
+
+---
 
 ## 📝 License
 
