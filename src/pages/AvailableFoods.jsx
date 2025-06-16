@@ -2,19 +2,22 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import axiosSecure from "../hooks/axiosSecure";
 import { motion } from "framer-motion";
+import Spinner from "../components/Spinner";
 
 const AvailableFoods = () => {
   const [foods, setFoods] = useState([]);
   const [searchText, setSearchText] = useState("");
   const [sortOrder, setSortOrder] = useState("asc");
   const [gridCols, setGridCols] = useState(3);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
     axiosSecure
       .get(`/foods-available?search=${searchText}&sort=${sortOrder}`)
       .then((res) => setFoods(res.data))
-      .catch((err) => console.error("Failed to fetch foods:", err));
+      .catch((err) => console.error("Failed to fetch foods:", err))
+      .finally(() => setLoading(false));
   }, [searchText, sortOrder]);
 
   const handleSearch = (e) => {
@@ -41,6 +44,8 @@ const AvailableFoods = () => {
       minute: "2-digit",
     });
   };
+
+  if (loading) return <Spinner />;
 
   return (
     <section className="max-w-7xl mx-auto p-4">
