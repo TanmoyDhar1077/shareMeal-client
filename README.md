@@ -129,6 +129,8 @@ sharemeal-client/
 **🌐 Portfolio: [Tanmoy Dhar Riopn](https://tanmoy-dhar-ripon.netlify.app)**
 **🔗 GitHub: [@TanmoyDhar1077](https://github.com/TanmoyDhar1077)**
 
+---
+
 ## 📝 License
 
 - This project is for learning and education purposes.
