@@ -4,8 +4,10 @@ import AuthContext from "../contexts/AuthContext";
 import Spinner from "../components/Spinner";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
+import useTitle from "../hooks/useTitle";
 
 const ManageMyFoods = () => {
+  useTitle("Manage My Foods");
   const { user } = useContext(AuthContext);
   const [foods, setFoods] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -36,10 +38,21 @@ const ManageMyFoods = () => {
           .delete(`/foods/${id}`)
           .then(() => {
             setFoods(foods.filter((food) => food._id !== id));
-            Swal.fire("Deleted!", "Food has been deleted.", "success");
+            Swal.fire({
+              icon: "success",
+              title: "Deleted Successfully!",
+              timer: 1500,
+              showConfirmButton: false,
+            });
           })
           .catch((err) => {
-            Swal.fire("Error", "Failed to delete food.", "error");
+            Swal.fire({
+              icon: "error",
+              title: "Delete Failed",
+              text: err.message,
+              showConfirmButton: true,
+              confirmButtonColor: "#faa82d",
+            });
             console.error(err);
           });
       }
@@ -55,7 +68,7 @@ const ManageMyFoods = () => {
         <p className="text-center text-gray-500">No foods found.</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="table w-full border">
+          <table className="table w-full border border-[#faa82d]">
             <thead className="bg-[#faa82d] text-white">
               <tr>
                 <th>#</th>
@@ -71,7 +84,13 @@ const ManageMyFoods = () => {
               {foods.map((food, index) => (
                 <tr key={food._id}>
                   <td>{index + 1}</td>
-                  <td><img src={food.img} alt={food.name} className="w-12 h-12 rounded" /></td>
+                  <td>
+                    <img
+                      src={food.img}
+                      alt={food.name}
+                      className="w-12 h-12 rounded"
+                    />
+                  </td>
                   <td>{food.name}</td>
                   <td>{food.location}</td>
                   <td>{food.status}</td>

@@ -2,8 +2,10 @@ import React, { useContext, useEffect, useState } from "react";
 import axiosSecure from "../hooks/axiosSecure";
 import AuthContext from "../contexts/AuthContext";
 import Spinner from "../components/Spinner";
+import useTitle from "../hooks/useTitle";
 
 const MyFoodRequest = () => {
+  useTitle("My Food Requests");
   const { user } = useContext(AuthContext);
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -25,7 +27,7 @@ const MyFoodRequest = () => {
         <p className="text-center text-gray-500">No food requests found.</p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="table w-full border">
+          <table className="table w-full border border-[#faa82d]">
             <thead className="bg-[#faa82d] text-white">
               <tr>
                 <th>#</th>

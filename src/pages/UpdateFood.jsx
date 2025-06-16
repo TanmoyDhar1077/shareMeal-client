@@ -1,17 +1,14 @@
 import React, { useContext } from "react";
 import { useParams, useNavigate } from "react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import axios from "axios";
 import Swal from "sweetalert2";
-import AuthContext from "../contexts/AuthContext";
 import Spinner from "../components/Spinner";
+import axiosSecure from "../hooks/axiosSecure";
+import AuthContext from "../contexts/AuthContext";
 import useTitle from "../hooks/useTitle";
 
-const fetchFood = async ({ queryKey }) => {
-  const [, id, token] = queryKey;
-  const res = await axios.get(`${import.meta.env.VITE_API_URL}/food/${id}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+const fetchFood = async (id) => {
+  const res = await axiosSecure.get(`/food/${id}`);
   return res.data;
 };
 
@@ -22,28 +19,17 @@ const UpdateFood = () => {
   const queryClient = useQueryClient();
   const { user } = useContext(AuthContext);
 
-  const tokenPromise = user?.getIdToken?.();
-
   const { data: food, isLoading } = useQuery({
-    queryKey: ["food", id, tokenPromise],
-    queryFn: async () =>
-      fetchFood({ queryKey: ["food", id, await tokenPromise] }),
+    queryKey: ["food", id],
+    queryFn: () => fetchFood(id),
     enabled: !!id && !!user,
   });
 
   const mutation = useMutation({
     mutationFn: async (updatedFood) => {
-      const token = await user.getIdToken();
-      return axios.put(
-        `${import.meta.env.VITE_API_URL}/food/${id}`,
-        updatedFood,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      return axiosSecure.put(`/food/${id}`, updatedFood, {
+        headers: { "Content-Type": "application/json" },
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["food", id]);
@@ -69,7 +55,6 @@ const UpdateFood = () => {
     const form = e.target;
     const formData = new FormData(form);
     const updated = Object.fromEntries(formData.entries());
-
     mutation.mutate(updated);
   };
 
@@ -86,86 +71,30 @@ const UpdateFood = () => {
           onSubmit={handleUpdate}
           className="grid grid-cols-1 md:grid-cols-2 gap-6"
         >
-          {/* Reuse form inputs like in AddFood */}
-          <div className="flex flex-col">
-            <label htmlFor="name" className="font-medium mb-1 text-gray-700">
-              Food Name
-            </label>
-            <input
-              defaultValue={food.name}
-              type="text"
-              name="name"
-              id="name"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#faa82d]"
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <label htmlFor="img" className="font-medium mb-1 text-gray-700">
-              Image URL
-            </label>
-            <input
-              defaultValue={food.img}
-              type="url"
-              name="img"
-              id="img"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#faa82d]"
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <label
-              htmlFor="available"
-              className="font-medium mb-1 text-gray-700"
-            >
-              Quantity
-            </label>
-            <input
-              defaultValue={food.available}
-              type="text"
-              name="available"
-              id="available"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#faa82d]"
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <label
-              htmlFor="location"
-              className="font-medium mb-1 text-gray-700"
-            >
-              Pickup Location
-            </label>
-            <input
-              defaultValue={food.location}
-              type="text"
-              name="location"
-              id="location"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#faa82d]"
-            />
-          </div>
-
-          <div className="flex flex-col md:col-span-2">
-            <label
-              htmlFor="expireAt"
-              className="font-medium mb-1 text-gray-700"
-            >
-              Expiry Date & Time
-            </label>
-            <input
-              defaultValue={food.expireAt}
-              type="datetime-local"
-              name="expireAt"
-              id="expireAt"
-              required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#faa82d]"
-            />
-          </div>
-
+          <InputField label="Food Name" name="name" defaultValue={food.name} />
+          <InputField
+            label="Image URL"
+            name="img"
+            type="url"
+            defaultValue={food.img}
+          />
+          <InputField
+            label="Quantity"
+            name="available"
+            defaultValue={food.available}
+          />
+          <InputField
+            label="Pickup Location"
+            name="location"
+            defaultValue={food.location}
+          />
+          <InputField
+            label="Expiry Date & Time"
+            name="expireAt"
+            type="datetime-local"
+            defaultValue={food.expireAt}
+            colSpan
+          />
           <div className="flex flex-col md:col-span-2">
             <label htmlFor="notes" className="font-medium mb-1 text-gray-700">
               Additional Notes
@@ -191,5 +120,28 @@ const UpdateFood = () => {
     </section>
   );
 };
+
+// Reusable input component
+const InputField = ({
+  label,
+  name,
+  defaultValue,
+  type = "text",
+  colSpan = false,
+}) => (
+  <div className={`flex flex-col ${colSpan ? "md:col-span-2" : ""}`}>
+    <label htmlFor={name} className="font-medium mb-1 text-gray-700">
+      {label}
+    </label>
+    <input
+      defaultValue={defaultValue}
+      type={type}
+      name={name}
+      id={name}
+      required
+      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#faa82d]"
+    />
+  </div>
+);
 
 export default UpdateFood;

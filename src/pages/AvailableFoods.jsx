@@ -3,8 +3,10 @@ import { useNavigate } from "react-router";
 import axiosSecure from "../hooks/axiosSecure";
 import { motion } from "framer-motion";
 import Spinner from "../components/Spinner";
+import useTitle from "../hooks/useTitle";
 
 const AvailableFoods = () => {
+  useTitle("Available Foods");
   const [foods, setFoods] = useState([]);
   const [searchText, setSearchText] = useState("");
   const [sortOrder, setSortOrder] = useState("asc");

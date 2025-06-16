@@ -5,8 +5,10 @@ import AuthContext from "../contexts/AuthContext";
 import Swal from "sweetalert2";
 import Spinner from "../components/Spinner";
 import { motion } from "framer-motion";
+import useTitle from "../hooks/useTitle";
 
 const FoodDetails = () => {
+  useTitle("Food Details");
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
