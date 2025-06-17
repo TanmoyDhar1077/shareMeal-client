@@ -109,7 +109,7 @@ const AddFood = () => {
               id="available"
               required
               className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#faa82d]"
-              placeholder="e.g., 3 plates / 2kg"
+              placeholder="e.g., 5"
             />
           </div>
 
